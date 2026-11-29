@@ -1,15 +1,20 @@
 import type { PerformancePlan, SoundSettings } from '../../../shared/types';
 import { drawBoard, BOARD_HEIGHT, BOARD_WIDTH } from '../../patterns';
-import { samplePlan } from '../../choreography';
+import { samplePlan, sampleTemperatures } from '../../choreography';
+import { heatLow, paintHeat } from '../../thermal/ui/HeatField';
 import { scheduleSound } from '../../sound';
 
-export async function recordPerformance(plan:PerformancePlan,sound:SoundSettings,onProgress:(value:number)=>void,signal:AbortSignal):Promise<Blob> {
+export interface RecordOptions { showHeat: boolean; hotLimit: number }
+
+export async function recordPerformance(plan:PerformancePlan,sound:SoundSettings,onProgress:(value:number)=>void,signal:AbortSignal,options?:RecordOptions):Promise<Blob> {
+  const heat = options?.showHeat ? { limit: options.hotLimit, low: heatLow(plan.thermal.initialTemps) } : null;
   if (typeof MediaRecorder==='undefined' || !HTMLCanvasElement.prototype.captureStream) throw new Error('此浏览器暂不支持演出录制，请使用新版 Chrome。');
   const mimeType = ['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(type=>MediaRecorder.isTypeSupported(type));
   if (!mimeType) throw new Error('此浏览器没有可用的 WebM 编码器。');
   const canvas = document.createElement('canvas'); canvas.width=BOARD_WIDTH; canvas.height=BOARD_HEIGHT;
   const ctx=canvas.getContext('2d')!;
   drawBoard(ctx,samplePlan(plan,0),canvas.width,canvas.height);
+  if (heat) paintHeat(ctx,sampleTemperatures(plan,0),heat.limit,heat.low);
   const stream=canvas.captureStream(30), audio = new AudioContext();
   let frame=0, recorder:MediaRecorder | null=null;
   const cleanup={stopSound:()=>{}};
@@ -31,7 +36,10 @@ export async function recordPerformance(plan:PerformancePlan,sound:SoundSettings
       cleanup.stopSound=scheduleSound(audio,destination,plan,sound,0,audioStart);
       const tick=()=>{
         const time=Math.min(plan.duration,audio.currentTime-audioStart);
-        drawBoard(ctx,samplePlan(plan,time),canvas.width,canvas.height); onProgress(time/plan.duration);
+        drawBoard(ctx,samplePlan(plan,time),canvas.width,canvas.height);
+        // Video and sound both follow the cooled-down timing, not the raw pattern order.
+        if (heat) paintHeat(ctx,sampleTemperatures(plan,time),heat.limit,heat.low);
+        onProgress(time/plan.duration);
         if(signal.aborted)return;
         if(time>=plan.duration) { if(encoder.state!=='inactive')encoder.stop(); }
         else frame=requestAnimationFrame(tick);

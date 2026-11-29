@@ -5,3 +5,126 @@
 @media(max-width:960px){.workspace{grid-template-columns:200px minmax(0,1fr)}.rules-panel{grid-column:1;grid-row:2}.sound-panel{grid-column:1;grid-row:3}.bottom-main{grid-column:2;grid-row:2/4;display:flex;flex-direction:column}.bottom-main>.panel{width:100%}.stage-footer span:first-child{display:none}.time-display{margin-left:auto}.project-name .save-state{display:none}.stage{align-self:stretch}.board{margin-top:10px}.transport{margin-top:10px}.work-heading h1{font-size:23px}.stage-label{font-size:8px}.stage-toolbar>.mono{display:none}.device-tag{font-size:9px}.record-spec{flex-direction:row;align-items:center;justify-content:space-between}.recording-panel .hint{margin:9px 0}.recording-panel .panel-title{margin-bottom:10px}}
 @media(max-width:650px){.topbar{height:auto;min-height:80px;padding:13px 16px;gap:10px;flex-wrap:wrap}.brand>b{font-size:35px}.project-name{justify-content:flex-end}.project-name input{width:140px;text-align:right}.project-actions{width:100%;justify-content:flex-end}.project-actions button{min-height:27px;font-size:10px;padding:3px 9px}main{padding:22px 15px 0}.work-heading{margin-bottom:18px}.device-tag{display:none}.workspace{display:flex;flex-direction:column;gap:12px}.stage{order:0;width:100%;padding:0 9px}.pattern-panel{order:1;width:100%}.rules-panel{order:2;width:100%}.bottom-main{order:3;width:100%;gap:12px}.sound-panel{order:4;width:100%}.pattern-panel fieldset{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pattern-panel label,.pattern-panel .text-label{margin:0}.pattern-panel .hint{margin:0;align-self:center}.pattern-panel .preset-row,.pattern-panel .button-row{margin:0}.pattern-count{justify-content:flex-end;padding-top:12px;margin-top:14px}.rules-panel fieldset{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rules-panel label,.rules-panel label:first-child{margin:0}.sound-panel fieldset{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px}.sound-panel label{font-size:10px}.sound-panel output{font-size:9px}.app-footer{margin:20px 15px 0}.app-footer .mono{display:none}.transport{padding:12px 0}.time-display{font-size:15px}.stage-toolbar{height:35px}.stage-footer{margin:9px 0}.board{margin-top:0}.work-heading h1{font-size:24px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---- 热约束与温度演变 ---- */
+.thermal-panel .panel-title,.thermal-report .panel-title{margin-bottom:16px}
+.thermal-panel fieldset label{margin-bottom:14px}
+.thermal-panel output small{font-size:9px}
+.thermal-carry,.thermal-zones{border-top:1px solid #d6e1e2;padding-top:13px;margin-top:13px}
+.carry-heading,.zone-heading{display:flex;align-items:center;justify-content:space-between;font-size:10px;font-weight:600;color:#3d5b68;margin-bottom:7px}
+.zone-heading button{font-size:9px;min-height:23px;padding:2px 7px}
+.thermal-carry .hint,.thermal-zones .hint{font-size:9px;line-height:1.7;margin-bottom:8px}
+.thermal-carry .button-row{margin-top:4px}
+.thermal-carry .button-row button{font-size:9px;min-height:28px;padding:4px 6px}
+.thermal-carry>small.hint{display:block;margin-top:7px}
+.zone-row{background:#eef4f3;border:1px solid #d7e2e2;border-radius:5px;padding:8px;margin-bottom:8px}
+.zone-row>input{height:27px;font-size:10px;font-weight:500;background:#f9fbfa}
+.zone-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 7px;margin-top:6px}
+.zone-grid label{font-size:8px;line-height:1.5;color:#7b8e94;margin:0}
+.zone-grid input{height:24px;font-size:10px;padding:1px 5px;margin-top:1px}
+.zone-footer{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;margin-top:6px}
+.zone-footer label{font-size:8px;line-height:1.5;color:#7b8e94;margin:0;flex:1}
+.zone-footer input{height:24px;font-size:10px;padding:1px 5px;width:64px;margin-top:1px}
+.zone-footer small{font-size:8px}
+.zone-footer button{font-size:8px;min-height:23px;padding:2px 7px;color:#8b4a35}
+.thermal-warnings,.thermo-conflicts{border-top:1px solid #e3d3b2;background:#fbf3df;border-radius:5px;padding:9px;margin-top:12px}
+.thermal-warnings .zone-heading,.thermo-conflicts .zone-heading{color:#8a5a1c}
+.conflict-link{display:grid;grid-template-columns:auto 1fr auto;gap:6px;width:100%;align-items:center;text-align:left;background:#fff8e7;border-color:#e6d6b2;color:#6c5225;font-size:9px;padding:4px 6px;min-height:26px;margin-bottom:4px}
+.conflict-link:hover{background:#fdf0d6}
+.conflict-link .mono{font-size:9px}
+.conflict-link small{font-size:8px;opacity:.8}
+.heat-toggle{font-size:9px;min-height:20px;padding:1px 6px;border-radius:10px;background:transparent;border-color:#a9bfc4;color:#5d7680}
+.heat-toggle.on{background:#e8ded0;border-color:#c9b394;color:#6a5326}
+.hot-readout{margin-left:10px}
+.stage-footer>span:first-child{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.board-wrap{position:relative}
+
+/* report */
+.thermo-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:9px}
+.thermo-stats>div{background:#eef4f3;border:1px solid #dbe5e5;border-radius:4px;padding:5px 7px;display:flex;flex-direction:column;gap:1px}
+.thermo-stats small{font-size:8px;color:#7b9097}
+.thermo-stats b{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;color:#2c4c5b}
+.thermo-stats b.over{color:#a2411f}
+.thermo-stats b small{font-size:8px;margin-left:1px}
+.heat-chart svg{display:block;width:100%;height:auto;cursor:crosshair}
+.chart-bg{fill:#f7faf9;stroke:#dce6e6;stroke-width:1}
+.scene-band{fill:#e6eeee}
+.scene-band.odd{fill:#dde8e8}
+.grid-line{stroke:#e2eaea;stroke-width:1;stroke-dasharray:2 3}
+.limit-line{stroke:#b3763f;stroke-width:1.2;stroke-dasharray:4 3}
+.axis-text{font-family:'IBM Plex Mono',monospace;font-size:8px;fill:#8ba0a7}
+.scene-text{font-family:'IBM Plex Mono',monospace;font-size:8px;fill:#8ba0a7}
+.temp-area{fill:rgba(190,120,52,.12);stroke:none}
+.temp-max{fill:none;stroke:#b5702f;stroke-width:1.7;stroke-linejoin:round}
+.temp-avg{fill:none;stroke:#5e8794;stroke-width:1;stroke-dasharray:3 3}
+.wait-cool{fill:rgba(176,140,70,.34)}
+.wait-freq{fill:rgba(160,74,40,.42)}
+.playhead{stroke:#254b5d;stroke-width:1.2}
+.chart-legend{display:flex;flex-wrap:wrap;gap:3px 11px;font-size:8px;color:#7b9097;margin:5px 0 2px}
+.chart-legend span{display:flex;align-items:center;gap:4px}
+.chart-legend i{width:9px;height:3px;border-radius:1px;display:inline-block}
+.legend-max{background:#b5702f}.legend-avg{background:#5e8794}.legend-limit{background:#b3763f}
+.legend-cool{background:rgba(176,140,70,.55)}.legend-freq{background:rgba(160,74,40,.6)}
+.thermal-report .hint{font-size:9px;line-height:1.75;margin-top:6px}
+.hotspot-table,.zone-peaks,.wait-list{margin-top:12px;border-top:1px solid #d9e2e2;padding-top:11px}
+.hotspot-table table{width:100%;border-collapse:collapse;font-size:9px}
+.hotspot-table caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hotspot-table th{text-align:left;font-size:8px;font-weight:500;color:#8ba0a7;padding:2px 3px;border-bottom:1px solid #e0e7e7}
+.hotspot-table td{padding:4px 3px;border-bottom:1px solid #eef3f2;vertical-align:top;cursor:pointer}
+.hotspot-table tr:hover td{background:#eef4f3}
+.hotspot-table td .mono{font-size:9px}
+.hotspot-table td>span{font-size:7px;color:#9aabb0;margin:0 1px}
+.hotspot-table td small{display:block;font-size:7px;color:#93a5aa;line-height:1.5}
+.source-dot{display:inline-block;width:5px;height:5px;border-radius:50%;margin-right:3px;vertical-align:1px}
+.source-dot.own{background:#c07b2c}.source-dot.neighbor{background:#a8532f}.source-dot.initial{background:#5e8794}.source-dot.residual{background:#8f6a35}
+.zone-peak-row{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;font-size:9px;padding:3px 2px;border-bottom:1px solid #eef3f2;color:#4c6772}
+.zone-peak-row .mono{font-size:9px;color:#2c4c5b}
+.zone-peak-row small{font-size:8px;color:#93a5aa}
+.wait-list ul{list-style:none;margin:0;padding:0;max-height:150px;overflow:auto}
+.wait-list li button{display:grid;grid-template-columns:auto 1fr;gap:2px 7px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid #eef3f2;font-size:9px;padding:4px 2px;min-height:0}
+.wait-list li button:hover{background:#eef4f3}
+.wait-list li button small{grid-column:2;font-size:8px;color:#93a5aa}
+.cue-wait{font-size:8px;color:#a06a24;margin-top:5px}
+.cue-window{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:5px;border-top:1px solid #dde6e6;padding-top:5px}
+.toggle-small{display:flex;align-items:center;gap:4px;font-size:8px;color:#7b8e94;margin:0;white-space:nowrap}
+.toggle-small input{width:11px;height:11px;margin:0;accent-color:#7b6a3e}
+.window-times{display:flex;align-items:center;gap:2px}
+.window-times input{width:37px;height:20px;font-size:8px;padding:1px 2px;margin:0!important}
+.window-times b{font-weight:400;color:#9aabb0;font-size:8px}
+.window-times small{font-size:7px}
+.cue-card.locked{border-color:#c9b394;box-shadow:inset 0 0 0 1px #e2d3b6}
+.lock-badge{font-size:8px;color:#a08340}
+.focus-note{position:fixed;right:24px;bottom:22px;background:#243f4c;color:#eef4f5;border-radius:6px;padding:8px 12px;font-size:10px;display:flex;align-items:center;gap:10px;box-shadow:0 5px 18px #14232b42;z-index:20}
+.focus-note .mono{font-size:10px;color:#e5c877}
+.focus-note button{border:0;background:none;color:#c8d8dd;min-height:0;padding:0 2px;font-size:13px}
+.plan-stat span.over{color:#a2411f}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:1550px){.thermo-stats b{font-size:12px}}
+@media(max-width:1180px){.thermo-stats{grid-template-columns:1fr 1fr}.chart-legend{font-size:7px}}
+@media(max-width:960px){.thermal-panel,.thermal-report{grid-column:1;width:100%}}
+@media(max-width:650px){.thermal-panel,.thermal-report{order:2}.thermo-stats{grid-template-columns:1fr 1fr}.focus-note{right:10px;left:10px;bottom:10px}}
+.stage-conflict{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:#f6e3c4;border:1px solid #dcbf8a;color:#71431c;font-size:9px;padding:5px 9px;min-height:28px;margin:8px 0 0;border-radius:4px}
+.stage-conflict:hover{background:#f2d9ae;border-color:#cfa866}
+.stage-conflict b{font-size:9px;font-weight:600}
+.stage-conflict small{margin-left:auto;font-size:8px;opacity:.8;white-space:nowrap}
+.report-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px;font-size:8px;color:#7b9097}
+.report-actions button{font-size:8px;min-height:24px;padding:2px 7px;background:transparent;border-color:#c9b394;color:#7d6631}
+
+/* ---- workspace placement with the thermal panels ---- */
+.workspace>.rules-panel{grid-column:3;grid-row:1}
+.workspace>.sound-panel{grid-column:3;grid-row:2}
+.workspace>.bottom-main{grid-row:2}
+.workspace>.thermal-report{grid-column:1/3;grid-row:3}
+.workspace>.thermal-panel{grid-column:3;grid-row:3}
+@media(max-width:960px){
+  .workspace>.rules-panel{grid-column:1;grid-row:2}
+  .workspace>.sound-panel{grid-column:1;grid-row:3}
+  .workspace>.bottom-main{grid-column:2;grid-row:2/4}
+  .workspace>.thermal-report{grid-column:1/3;grid-row:4}
+  .workspace>.thermal-panel{grid-column:1;grid-row:5}
+}
+@media(max-width:650px){
+  .workspace>.pattern-panel{order:1}.workspace>.rules-panel{order:2}.workspace>.thermal-panel{order:3}
+  .workspace>.bottom-main{order:4}.workspace>.thermal-report{order:5}.workspace>.sound-panel{order:6}
+  .workspace>.stage{order:0}
+}
